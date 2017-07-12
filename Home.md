@@ -1,6 +1,30 @@
-Welcome to the Stormwater-Management-Model wiki!
+## Stormwater Management Model (SWMM)
 
-## Abstract
+This repository houses the OpenWaterAnalytics SWMM development project.  The project has been forked from the USEPA official GitHub repository.  The vision of the project is to take a community-based and community-driven approach to grow the capabilities of SWMM. 
 
-In support of the OpenWaterAnalytics open source initiative, the PySWMM project encompasses the development of a Python interfacing wrapper to SWMM5 with parallel ongoing development of the USEPA Stormwater Management Model (SWMM5) application programming interface (API). The SWMM5 Extended API is being developed to enable wrapper to access the SWMM5 data model to facilitate rapid prototyping enabling users to observe simulated values during simulation time, change controllable features, such as weir and pump settings, as well as load externally generated inflows to a node during simulation time.  The over-arching goal is to provide the community with a complete collection of low-level interfacing functions through which the user can access the entire data model as well as make modifications (getters and setters).  Until the recent work on the extended SWMM5-API, complex control configurations required special non-connected hydraulic units known generally as ''widgets'' that had to be incorporated to track state systems (e.g. WWF, DWF, ramping up, ramping down).  With the development of PySWMM, control algorithms can now be developed exclusively in Python which allows the use of functions and objects as well as storing and tracking hydraulic trends (running averages).  Enabling complex controls rules opens the door to faster prototyping for basin-wide coordinated control frameworks such as agent-based modeling or market-based optimization and more easily facilitates the implementation of machine learning techniques such as a support vector machine to be used as forecasting tools. Some of these tools are demonstrated within. Allowing users to programmatically assign inflow rate values to nodes provides a framework for making model run faster.  Models can run faster by replacing a tributary pipe network with a trained neural network.  As the project evolves, the SWMM-API will provide a complete interfacing framework that gives full access to the SWMM data model, active simulation results and stability, and simulated output values.  
+## Contributors
 
+This project welcomes contributors from Industry to Academia. 
+
+## MIT-License
+
+The contributions made to this project fall under the MIT license [License](https://github.com/OpenWaterAnalytics/Stormwater-Management-Model/blob/develop/LICENSE.txt).  Prior to making a contribution, the contributor will be required to sign and submit the Contributors License Agreement [Developers Certificate of Origin](https://www.clahub.com/agreements/OpenWaterAnalytics/Stormwater-Management-Model).
+
+
+### Developer Certificate of Origin Version 1.1
+
+Copyright (C) 2016, (see [AUTHORS](https://github.com/OpenWaterAnalytics/Stormwater-Management-Model/blob/develop/AUTHORS))
+
+Everyone is permitted to copy and distribute verbatim copies of this license document, but changing it is not allowed.
+
+**Developer’s Certificate of Origin 1.1**
+
+By making a contribution to this project, I certify that:
+
+1. The contribution was created in whole or in part by me and I have the right to submit it under the open source license indicated in the file; or
+
+2. The contribution is based upon previous work that, to the best of my knowledge, is covered under an appropriate open source license and I have the right under that license to submit that work with modifications, whether created in whole or in part by me, under the same open source license (unless I am permitted to submit under a different license), as indicated in the file; or
+
+3. The contribution was provided directly to me by some other person who certified (a), (b) or (c) and I have not modified it.
+
+4. I understand and agree that this project and the contribution are public and that a record of the contribution (including all personal information I submit with it, including my sign-off) is maintained indefinitely and may be redistributed consistent with this project or the open source license(s) involved.
