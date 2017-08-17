@@ -4,14 +4,17 @@
 
 There has been many authors of SWMM since the beginning of time. The following includes the list of authors for SWMM since their first contribution:
 
-#### SWMM 1
+#### SWMM 1 (1971)
 
 Metcalf and Eddy, University of Florida and Water Resources Engineers
+
+#### SWMM 2 (1975)
+
 Huber, W.C., Heaney, J.P., Medina, M.A., Peltz, W.A., Sheikh, H. and G.F. Smith, University of Florida
 
-#### SWMM 2
+#### EXTRAN 1 (1977)
 
-Huber, W.C., Heaney, J.P., Medina, M.A., Peltz, W.A., Sheikh, H. and G.F. Smith, University of Florida
+Shubinski, Aldrich, CDM
 
 #### SWMM 3
 
@@ -31,6 +34,6 @@ Roesner, L.A., Aldrich, J.A, R.E. Dickinson, CDM and University of Florida
 
 #### SWMM 5
 
-Huber, W.C, Lewis A Rossman, and R.E. Dickinson
+Lewis A Rossman, and R.E. Dickinson
 
-Oregon State University, the United States Environmental Protection Agency, and CDM, Respectively
+The United States Environmental Protection Agency and CDM, Respectively
