@@ -7,9 +7,7 @@ There has been many authors of SWMM since the beginning of time. The following i
 #### SWMM 1
 
 Metcalf and Eddy, University of Florida and Water Resources Engineers
-Huber, W.C., Heaney, J.P., Medina, M.A., Peltz, W.A., Sheikh, H. and G.F. Smith
-
-University of Florida
+Huber, W.C., Heaney, J.P., Medina, M.A., Peltz, W.A., Sheikh, H. and G.F. Smith, University of Florida
 
 #### SWMM 2
 
