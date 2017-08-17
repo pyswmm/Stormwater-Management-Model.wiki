@@ -29,10 +29,10 @@ Huber, W.C., R.E. Dickinson, University of Florida
 
 #### EXTRAN 4
 
-
+Roesner, L.A., Aldrich, J.A, R.E. Dickinson, CDM and University of Florida
 
 #### SWMM 5
 
 Huber, W.C and Lewis A Rossman
 
-Ohio State University and the United States Environmental Protection Agency
+Oregon State University and the United States Environmental Protection Agency
