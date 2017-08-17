@@ -13,21 +13,23 @@ University of Florida
 
 #### SWMM 2
 
-Huber, W.C., Heaney J.P., Nix, S.J., Dickinson, R.E. and D.J. Polmann
-
-University of Florida
+Huber, W.C., Heaney, J.P., Medina, M.A., Peltz, W.A., Sheikh, H. and G.F. Smith, University of Florida
 
 #### SWMM 3
 
-Huber, W.C., R.E. Dickinson, Roesner, L.A., Aldrich, J.A
+Huber, W.C., Heaney J.P., Nix, S.J., Dickinson, R.E. and D.J. Polmann, , University of Florida
 
-University of Florida
+#### EXTRAN 3
+
+Shubinski, R. P, Roesner, L.A., Aldrich, J.A, CDM
 
 #### SWMM 4
 
-SHUBINSKI, R. P.
+Huber, W.C., R.E. Dickinson, University of Florida
 
-CDM
+#### EXTRAN 4
+
+
 
 #### SWMM 5
 
