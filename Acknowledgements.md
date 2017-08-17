@@ -15,7 +15,7 @@ Huber, W.C., Heaney, J.P., Medina, M.A., Peltz, W.A., Sheikh, H. and G.F. Smith,
 
 #### SWMM 3
 
-Huber, W.C., Heaney J.P., Nix, S.J., Dickinson, R.E. and D.J. Polmann, , University of Florida
+Huber, W.C., Heaney J.P., Nix, S.J., Dickinson, R.E. and D.J. Polmann, University of Florida
 
 #### EXTRAN 3
 
