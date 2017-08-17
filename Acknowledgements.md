@@ -16,23 +16,23 @@ Huber, W.C., Heaney, J.P., Medina, M.A., Peltz, W.A., Sheikh, H. and G.F. Smith,
 
 Shubinski, Aldrich, CDM
 
-#### SWMM 3
+#### SWMM 3 (1981)
 
 Huber, W.C., Heaney J.P., Nix, S.J., Dickinson, R.E. and D.J. Polmann, University of Florida
 
-#### EXTRAN 3
+#### EXTRAN 3 (1981)
 
 Shubinski, R. P, Roesner, L.A., Aldrich, J.A, CDM
 
-#### SWMM 4
+#### SWMM 4 (1988)
 
 Huber, W.C., R.E. Dickinson, University of Florida
 
-#### EXTRAN 4
+#### EXTRAN 4 (1988)
 
 Roesner, L.A., Aldrich, J.A, R.E. Dickinson, CDM and University of Florida
 
-#### SWMM 5
+#### SWMM 5 (2005)
 
 Lewis A Rossman, and R.E. Dickinson
 
