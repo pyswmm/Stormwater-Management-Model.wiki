@@ -31,6 +31,6 @@ Roesner, L.A., Aldrich, J.A, R.E. Dickinson, CDM and University of Florida
 
 #### SWMM 5
 
-Huber, W.C and Lewis A Rossman
+Huber, W.C, Lewis A Rossman, and R.E. Dickinson
 
-Oregon State University and the United States Environmental Protection Agency
+Oregon State University, the United States Environmental Protection Agency, and CDM, Respectively
