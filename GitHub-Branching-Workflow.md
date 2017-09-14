@@ -12,8 +12,8 @@ The `master` branch will be regularly updated to synchronize with the USEPA's `m
 
 Project (or feature) branches will be around for much shorter periods. The project branches generally represent a major collection of functions to the project.  Work from these branches will be brought in at a semi-regular interval.  The code will be submitted with the next Major/Minor OWA release.  
 
-- `toolkitapi` branch is currently tracking the new API functions.  
 - `inputapi` will include the future input API to SWMM. 
+- `toolkitapi` branch is currently here for legacy purposes.  
 
 ## Unofficial Releases
 
