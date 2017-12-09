@@ -4,7 +4,7 @@ This repository houses the OpenWaterAnalytics SWMM development project.  The pro
 
 ## Contributors
 
-This project welcomes contributors from Industry to Academia. To set up the Build environment take a look at [Build Instructions](https://github.com/OpenWaterAnalytics/Stormwater-Management-Model/wiki/Build-Instructions-for-Development)
+This project welcomes contributors from Industry to Academia.
 
 ## MIT-License
 
