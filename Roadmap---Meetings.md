@@ -16,14 +16,14 @@ This meeting was the kickoff meeting where the dev team discussed some of the fo
 ### Attendees 
 
 - [@bemcdonnell](https://github.com/bemcdonnell), 
-- @[michaeltryby](https://github.com/michaeltryby), 
-- @[samhatchett](https://github.com/samhatchett), 
-- @[goanpeca](https://github.com/goanpeca), 
-- @[lrntct](https://github.com/lrntct), 
-- @[aerispaha](https://github.com/aerispaha), 
-- @[fmyers](https://github.com/fmyers), 
-- @[abhiramm7](https://github.com/abhiramm7), 
-- @[rkertesz](https://github.com/rkertesz)
+- [@michaeltryby](https://github.com/michaeltryby), 
+- [@samhatchett](https://github.com/samhatchett), 
+- [@goanpeca](https://github.com/goanpeca), 
+- [@lrntct](https://github.com/lrntct), 
+- [@aerispaha](https://github.com/aerispaha), 
+- [@fmyers](https://github.com/fmyers), 
+- [@abhiramm7](https://github.com/abhiramm7), 
+- [@rkertesz](https://github.com/rkertesz)
 
 ## Visions
 
