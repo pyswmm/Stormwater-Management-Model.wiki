@@ -32,7 +32,7 @@ developers!  This project looks forward to working with you all to support a str
 
 The general flow of our discussion entailed talking through the process of adding code and all the steps it would take to provide a clean distribution package for the users.  There is opportunity here to automate a QAQC workflow to provide assurance that the code is performing as well as the benchmarks.
 
-####How to make this project Friendly for new contributors
+#### How to make this project Friendly for new contributors
 
 - Rate All issues (Easy/Hard)
 - Add Documentation
