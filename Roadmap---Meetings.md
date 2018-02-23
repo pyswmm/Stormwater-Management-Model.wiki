@@ -34,10 +34,10 @@ The general flow of our discussion entailed talking through the process of addin
 
 #### How to make this project Friendly for new contributors
 
-- Rate All issues (Easy/Hard)
-- Add Documentation
-- Example of how to fix a basic issue step by step
-- Add clear build instructions and YouTube Videos if someone wants to take this on
+- [x] Rate All issues (Easy/Hard)
+- [x] Add Documentation
+- [ ] Example of how to fix a basic issue step by step
+- [ ] Add clear build instructions and YouTube Videos if someone wants to take this on
 
 ## Development Workflow
 
