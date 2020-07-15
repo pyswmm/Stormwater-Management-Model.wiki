@@ -24,14 +24,12 @@ The most important `CMakeLists.txt` file is located in the project root director
 | swmm/          | Global settings, options, add      | None                  |
 |                | subdirs, install, and pack         |                       |
 | /bindings      | Install files                      | None                  |
-| /doc           | Generate and install docs          | Doxygen               |
+| /docs          | Generate and install docs          | Doxygen               |
 | /src/outfile   | Build, install, stage for test     | Shared, swmm-output   |
 | /src/run       | Build, install, stage for test     | swmm5                 |
-| /src/shared    | Build                              | None                  |
 | /src/solver    | Build, install, stage for test     | None                  |
 | /tests         | Find package, build, and add tests | Boost, swmm5          |
 | /tests/outfile | Build test                         | Boost, swmm-output    |
-| /tests/shared  | Build tests                        | Boost, shared         |
 | /tests/solver  | Build tests                        | Boost, swmm5          |
 
 
