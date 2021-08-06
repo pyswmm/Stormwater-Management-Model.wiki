@@ -1,11 +1,11 @@
-# Summary
+# 1.0 Summary
 
 To address the limitations of SWMM's water quality module, SWMM's C
 source code was modified to allow users to access and modify pollutant
 concentrations during any routing time step of a simulation through
 external tools like PySWMM.
 
-# Current Pollutant Process
+# 2.0 Current Pollutant Process
 
 The current pollutant process is quite complex. When `swmmrun()` is
 called, it initializes three main processes:
@@ -16,7 +16,7 @@ called, it initializes three main processes:
 
 3. it runs pollutant related functions during the simulation ([2.3](#simulation)). Each of these three processes are explained below. We also direct the reader to a detailed flow chart [here](https://lucid.app/lucidchart/2c1092f9-19b6-4cec-8d7b-fbcf5e7758e0/view?page=0\textunderscore).
 
-## Input File
+## 2.1 Input File
 
 The following functions are called to parse the input file to get the
 treatment equation.
@@ -30,7 +30,7 @@ treatment equation.
 4.  `inputreadData()` calls `parseLine()` which parses the treatment
     equation
 
-## Initialize
+## 2.2 Initialize
 
 The following functions are called to initialize water quality states.
 
@@ -55,7 +55,7 @@ The following functions are called to initialize water quality states.
         nodes (`Node[i].oldQual[p] = c; Node[i].newQual[p] = c`) and
         links (`Link[i].oldQual[p] = c; Link[i].newQual[p] = c`)
 
-## Simulation
+## 2.3 Simulation
 
 The following functions are called during a simulation to handle
 pollutants and pollutant treatment.
@@ -134,7 +134,7 @@ pollutants and pollutant treatment.
         1.  `massbaladdReactedMass()` which adds mass reacted during the
             current time step to routing totals
 
-## Motivation for SWMM Water Quality Modifications
+## 2.4 Motivation for SWMM Water Quality Modifications
 
 SWMM has some pollutant modeling limitations that must be addressed. The
 water quality module is limited by the range of treatment measures that
@@ -148,7 +148,7 @@ entire simulation. All of these constraints limit a user's ability to
 model complex pollutant transformations, necessitating a more
 generalizable and scalable approach.
 
-# Proposed Pollutant Process
+# 3.0 Proposed Pollutant Process
 
 Our idea is to extend the water quality modeling capabilities of SWMM by
 providing an API that enables users to inject and modify the pollutant
@@ -188,41 +188,10 @@ favor of external pollutant values. Externally set pollutant values are
 accounted for in SWMM's mass balance functionality. In this
 implementation, all the pollutants can be considered as internal, which
 can be modified externally. More details on the code modifications are
-provided in [3.2](#code).
+provided in [3.1](#code).
 
-## Use Case
 
-Users can access and modify pollutant concentrations in any node or link
-during any routing time step. Users can use new *getters*
-([2]) to access
-pollutant-based variables to model pollutant transformations and then
-set the new new pollutant concentration using new *setters* externally
-(e.g., Python) ([3]).
-
-Users can either (1) build their model directly in a Python script using
-the appropriate *getters* and *setters*; or (2) add their new method to
-*StormReactor*'s code base. [1](#fig:code) shows how a Python reactor model can be
-implemented for a node. The code uses *getters* to obtain both water
-quality and quantity variables which are then used to compute the new
-nitrate concentration. Then the *setter* is used to set the new node
-concentration in SWMM. [2](#fig:code2) shows how a Python erosion model can be
-implemented for a link. The code uses *getters* to obtain both water
-quality and quantity variables which are then used to compute the new
-sediment concentration. Then the *setter* is used to set the new link
-concentration in SWMM. Details on adding a new pollutant method to
-*StormReactor*'s code base can be found
-[here](https://github.com/kLabUM/StormReactor/blob/master/README.md).
-
-![A Python code snippet that illustrates how to use the new *setter* for node water quality.](https://github.com/abhiramm7/Stormwater-Management-Model/blob/develop/docs/PollutantMods_UseCase.png)
-
-**A Python code snippet that illustrates how to use the new *setter* for node water quality.**
-
-![A Python code snippet that illustrates how to use the new *setter* for
-link water quality.](https://github.com/abhiramm7/Stormwater-Management-Model/blob/develop/docs/PollutantMods_UseCase2.png)
-
-**A Python code snippet that illustrates how to use the new *setter* for link water quality.**
-
-## Code Modifications
+## 3.1 Code Modifications
 
 To address the limitations of SWMM's water quality module, we modified
 SWMM's C source code. An overview of the changes include:
@@ -250,7 +219,7 @@ SWMM's C source code. An overview of the changes include:
     external pollutant handling
     ([3.2.4](#treatment))
 
-## variables
+## 3.1.1 Variables
 
 The following summarizes the variables and their type and description added in the SWMM source code.
 * `extQual` (int): External Quality State: Container for storing pollutant value that user wants to set in the node or link.
@@ -261,7 +230,7 @@ The following summarizes the variables and their type and description added in t
 
 _**NOTE**_: The pollutant-based variables added in SWMM's source code to enable external pollutant handling. All variables are defined in `object.h` except `extPollutFlag`, which is defined in `global.h`.
 
-### getters
+### 3.1.2 Getters
 
 Three getters were added to toolkit.h, and toolkit.c in SWMM's source
 code. Getters enable users to access pollutant-based variables outlined
@@ -311,7 +280,7 @@ The following summarizes the getter functionality, specifically result property 
 _**NOTE**_: The pollutant-based variables that can be accessed by using the *getters* described in [3.2.1](#getters). These pollutant-based variables were added to `toolkitenums.h` in SWMM's source code.
 
 
-### setters
+### 3.1.3 Setters
 
 Two pollutant concentration setters were added to toolkit.h and
 toolkit.c in SWMM's source code ([3](#tab:sett)). The *setters* require several input parameters
@@ -350,7 +319,7 @@ _**NOTE**_: The *setters* added to toolkit.h and toolkit.c in SWMM's source
   concentration in a link or node at any time step.
 
 
-### qualrout.c
+### 3.1.4 qualrout.c
 
 First, we modified `findStorageQual()` by adding
 `Node[j].reactorQual[p] = c2` so that users can access the node reactor
@@ -391,7 +360,7 @@ double variable which is the loss value for external water quality. When
     not want to have external control during the next time step, SWMM
     can reverts back to its traditional pollutant functionality
 
-### treatmnt.c
+### 3.1.5 treatmnt.c
 
 First off, treatmnt.c is only for nodes since SWMM only allows pollutant
 treatment in nodes. When
@@ -425,3 +394,35 @@ variable, set it, and repeat this for every node/link and pollutant. By
 setting the pollutants in a container before the SWMM step is called, we
 can limit the number of external function calls we have to make, thus
 reducing the computational overhead.
+
+## 4.0 Use Case
+
+Users can access and modify pollutant concentrations in any node or link
+during any routing time step. Users can use new *getters*
+([2]) to access
+pollutant-based variables to model pollutant transformations and then
+set the new new pollutant concentration using new *setters* externally
+(e.g., Python) ([3]).
+
+Users can either (1) build their model directly in a Python script using
+the appropriate *getters* and *setters*; or (2) add their new method to
+*StormReactor*'s code base. [1](#fig:code) shows how a Python reactor model can be
+implemented for a node. The code uses *getters* to obtain both water
+quality and quantity variables which are then used to compute the new
+nitrate concentration. Then the *setter* is used to set the new node
+concentration in SWMM. [2](#fig:code2) shows how a Python erosion model can be
+implemented for a link. The code uses *getters* to obtain both water
+quality and quantity variables which are then used to compute the new
+sediment concentration. Then the *setter* is used to set the new link
+concentration in SWMM. Details on adding a new pollutant method to
+*StormReactor*'s code base can be found
+[here](https://github.com/kLabUM/StormReactor/blob/master/README.md).
+
+![A Python code snippet that illustrates how to use the new *setter* for node water quality.](https://github.com/abhiramm7/Stormwater-Management-Model/blob/develop/docs/PollutantMods_UseCase.png)
+
+**A Python code snippet that illustrates how to use the new *setter* for node water quality.**
+
+![A Python code snippet that illustrates how to use the new *setter* for
+link water quality.](https://github.com/abhiramm7/Stormwater-Management-Model/blob/develop/docs/PollutantMods_UseCase2.png)
+
+**A Python code snippet that illustrates how to use the new *setter* for link water quality.**
