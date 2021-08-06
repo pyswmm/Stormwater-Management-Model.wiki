@@ -63,7 +63,7 @@ The following functions are called during a simulation to handlε pollutants and
 
     3.  `qualrout_execute()` routes water quality constituents through the network over current time step by calling several functions.
 
-5.  `qualroutexecute()` calls the following functions:
+5.  `qualrout_execute()` calls the following functions:
 
     1.  `findLinkQual()` which finds new quality in a link at the end of the current time step. Link quality is that of the upstream node when the link is not a conduit or is a dummy link. Otherwise, it calls several mass balance functions to calculate the link concentration which is set to `Link[i]/newQual[p] = c2`
 
@@ -127,7 +127,7 @@ To address the limitations of SWMM's water quality module, we modified SWMM's C 
 
 -   Added `extPollutFlag` as a global variable in global.h and initialize it by setting `extPollutFlag = 0` in swmm5.c [Section 3.1.1]
 
--   Modified the functions `qualroutexecute()`, `findLinkQual()`, `findStorageQual()` in qualrout.c for external pollutant handling [Section 3.1.4]
+-   Modified the functions `qualrout_execute()`, `findLinkQual()`, `findStorageQual()` in qualrout.c for external pollutant handling [Section 3.1.4]
 
 -   Modified the function `treatmnt_treat()` in treatmnt.c to enable external pollutant handling [Section 3.1.5]
 
@@ -261,7 +261,7 @@ SWMM runs `treatmnt_setInflow()` which computes and saves array of inflow concen
 
 It should be noted that we do not set `newQual` from an external function call directly, because we would have to re-implement mass
 balance. By updating `cOut`, we can build on SWMM's existing mass balance functionality. Furthermore, if we do not have the container
-variable `extQual` [Section 3.1.1] and have to set these pollutants at each step directly, we would have to interrupt the `treatmnttreat()` function in qualrout.c, make an external function call to Python, read the variable, set it, and repeat this for every node/link and pollutant. By setting the pollutants in a container before the SWMM step is called, we can limit the number of external function calls we have to make, thus reducing the computational overhead.
+variable `extQual` [Section 3.1.1] and have to set these pollutants at each step directly, we would have to interrupt the `treatmnt_treat()` function in qualrout.c, make an external function call to Python, read the variable, set it, and repeat this for every node/link and pollutant. By setting the pollutants in a container before the SWMM step is called, we can limit the number of external function calls we have to make, thus reducing the computational overhead.
 
 ## 4.0 Use Case
 
