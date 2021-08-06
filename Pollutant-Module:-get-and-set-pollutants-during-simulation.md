@@ -10,20 +10,20 @@ external tools like PySWMM.
 The current pollutant process is quite complex. When `swmmrun()` is
 called, it initializes three main processes:
 
-1. it parses the relevant pollutant and treatment information from the SWMM input file ([2.1](#input));
+1. it parses the relevant pollutant and treatment information from the SWMM input file [Section 2.1];
 
-2. it initializes all the relevant pollutant information ([2.2](#initial)); and
+2. it initializes all the relevant pollutant information [Section 2.2]; and
 
-3. it runs pollutant related functions during the simulation ([2.3](#simulation)). Each of these three processes are explained below. We also direct the reader to a detailed flow chart [here](https://lucid.app/lucidchart/2c1092f9-19b6-4cec-8d7b-fbcf5e7758e0/view?page=0\textunderscore).
+3. it runs pollutant related functions during the simulation [Section 2.3]. Each of these three processes are explained below. We also direct the reader to a detailed flow chart [here](https://lucid.app/documents/view/2c1092f9-19b6-4cec-8d7b-fbcf5e7758e0).
 
 ## 2.1 Input File
 
 The following functions are called to parse the input file to get the
 treatment equation.
 
-1.  `swmmrun()` calls `swmmopen()`
+1.  `swmm_run()` calls `swmm_open()`
 
-2.  `swmmopen()` calls `projectreadInput()`
+2.  `swmm_open()` calls `project_readInput()`
 
 3.  `projectreadInput()` calls `inputreadData()`
 
@@ -196,28 +196,19 @@ provided in [3.1](#code).
 To address the limitations of SWMM's water quality module, we modified
 SWMM's C source code. An overview of the changes include:
 
--   Added new pollutant-based variables to objects.h to enable external
-    pollutant handling ([1](#tab:variables))
+-   Added new pollutant-based variables to objects.h to enable external pollutant handling
 
 -   Allocate memory for the new pollutant-based variables in project.c
 
--   Added new getters to toolkitenums.h, toolkit.h, and toolkit.c to
-    access pollutant-based variables
-    ([2](#tab:gett))
+-   Added new getters to toolkitenums.h, toolkit.h, and toolkit.c to access pollutant-based variables
 
--   Added new setters to toolkit.h and toolkit.c to set pollutant
-    concentrations ([3.2.2](#setters), [3](#tab:sett))
+-   Added new setters to toolkit.h and toolkit.c to set pollutant concentrations [Section 3.1.2]
 
--   Added `extPollutFlag` as a global variable in global.h and
-    initialize it by setting `extPollutFlag = 0` in swmm5.c
+-   Added `extPollutFlag` as a global variable in global.h and initialize it by setting `extPollutFlag = 0` in swmm5.c
 
--   Modified the functions `qualroutexecute()`, `findLinkQual()`,
-    `findStorageQual()` in qualrout.c for external pollutant handling
-    ([3.2.3](#qualrout))
+-   Modified the functions `qualroutexecute()`, `findLinkQual()`, `findStorageQual()` in qualrout.c for external pollutant handling [Section 3.1.4]
 
--   Modified the function `treatmnttreat()` in treatmnt.c to enable
-    external pollutant handling
-    ([3.2.4](#treatment))
+-   Modified the function `treatmnt_treat()` in treatmnt.c to enable external pollutant handling [Section 3.1.5]
 
 ## 3.1.1 Variables
 
