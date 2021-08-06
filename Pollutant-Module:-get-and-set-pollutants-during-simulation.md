@@ -178,7 +178,7 @@ implementation in SWMM such that users can introduce pollutants in links
 to model flow driven erosion in channels. In nodes, as alluded above,
 users can model pollutant removal as a combination of reactors; this
 would vital in pollutant based control of stormwater systems. More
-details on the use case are provided in [3.1](#use).
+details on the use case are provided in [4.0](#use).
 
 In terms of implementation details, we introduced `extPollutFlag` in
 nodes and links. This flag is pollutant and object (i.e., link or node)
