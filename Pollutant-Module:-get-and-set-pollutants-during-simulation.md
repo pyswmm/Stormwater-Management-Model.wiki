@@ -121,9 +121,9 @@ To address the limitations of SWMM's water quality module, we modified SWMM's C 
 
 -   Allocate memory for the new pollutant-based variables in 'project.c'
 
--   Added new getters to 'toolkitenums.h', 'toolkit.h', and 'toolkit.c' to access pollutant-based variables [Section 3.1.2]
+-   Added new *getters* to 'toolkitenums.h', 'toolkit.h', and 'toolkit.c' to access pollutant-based variables [Section 3.1.2]
 
--   Added new setters to 'toolkit.h' and 'toolkit.c' to set pollutant concentrations [Section 3.1.3]
+-   Added new *setters* to 'toolkit.h' and 'toolkit.c' to set pollutant concentrations [Section 3.1.3]
 
 -   Added `extPollutFlag` as a global variable in 'global.h' and initialize it by setting `extPollutFlag = 0` in 'swmm5.c' [Section 3.1.1]
 
@@ -144,7 +144,7 @@ _**NOTE**_: The pollutant-based variables added in SWMM's source code to enable 
 
 ### 3.1.2 Getters
 
-Three getters were added to 'toolkit.h', and 'toolkit.c' in SWMM's source code. Getters enable users to access pollutant-based variables which are defined in 'toolkitenums.h' in SWMM's source code. They can be obtained by calling the following functions:
+Three *getters* were added to 'toolkit.h', and 'toolkit.c' in SWMM's source code. *Getters* enable users to access pollutant-based variables which are defined in 'toolkitenums.h' in SWMM's source code. They can be obtained by calling the following functions:
 
 -   `swmm_getNodePollut(int index, SMNodePollut type, double **pollutArray, int *length)`
 
@@ -170,7 +170,7 @@ Three getters were added to 'toolkit.h', and 'toolkit.c' in SWMM's source code. 
 
     -   `**pollutArray` and `*length` are not input parameters, they are the function output, which is an array of the pollutant data
 
-The following summarizes the getter functionality, specifically result property and description
+The following summarizes the *getter* functionality, specifically result property and description:
   
 - `SMNODEQUAL`: Get the current concentration in a node
 - `SMNODECIN`: Get the inflow concentration in a node
@@ -222,7 +222,7 @@ _**NOTE**_: The *setters* added to 'toolkit.h' and 'toolkit.c' in SWMM's source 
 ### 3.1.4 qualrout.c
 
 First, we modified `findStorageQual()` by adding `Node[j].reactorQual[p] = c2` so that users can access the node reactor
-concentration using the appropriate getter [Section 3.1.2].
+concentration using the appropriate *getter* [Section 3.1.2].
 
 Then, we modified `qualrout_execute()`. In `qualrout_execute()` we check the value of the `extPollutFlag`. When `extPollutFlag` is set to 1, SWMM does the following for nodes:
 
