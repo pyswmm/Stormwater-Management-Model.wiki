@@ -337,3 +337,73 @@ with Simulation("./NO.inp") as sim:
 
 Example code snippet shows how a Python erosion model can be implemented for a link. The code uses *getters* to obtain both water quality and quantity variables which are then used to compute the new sediment concentration. Then the *setter* is used to set the new link concentration in SWMM. Details on adding a new pollutant method to
 *StormReactor*'s code base can be found [here](https://github.com/kLabUM/StormReactor/blob/master/README.md).
+
+```python
+# Import required modules
+from pyswmm import Simulation, Nodes, Links
+from scipy.integrate import ode 
+import numpy as np
+import matplotlib.pyplot as plt
+
+#----------------------------------------------------------------------#
+"""
+Engelund-Hansen Erosion(1967)
+Engelund and Hansen (1967) developed a procedure for predicting stage-
+discharge relationships and sediment transport in alluvial streams.
+        
+w   = channel width (SI: m, US: ft)
+So  = bottom slope (SI: m/m, US: ft/ft)
+Ss  = specific gravity of sediment (for soil usually between 2.65-2.80)
+d50 = mean sediment particle diameter (SI/US: mm)
+d   = depth (SI: m, US: ft)
+qt  = sediment discharge per unit width (SI: kg/m-s, US: lb/ft-s)
+Qt  = sediment discharge (SI: kg/s, US: lb/s)
+"""
+#----------------------------------------------------------------------#
+# Setup simulation
+with Simulation("./TSS.inp") as sim:
+    # Get asset information
+    Channel = Links(sim)["95-69044"]
+    
+    # Setup dt calculation        
+    start_time = sim.start_time
+    last_timestep = start_time
+
+    # Step through the simulation    
+    for index,step in enumerate(sim):
+
+        # Calculate dt
+        current_step = sim.current_time
+        dt = (current_step - last_timestep).total_seconds()
+        last_timestep = current_step
+
+        # Get channel parameters        
+        Cin = sim._model.getLinkC2("95-69044", 0)
+        Q = sim._model.getLinkResult("95-69044", 0)
+        d = sim._model.getLinkResult("95-69044", 1)
+        v = sim._model.getConduitVelocity("95-69044")
+        w = 10.0
+        So = 0.001
+        Ss = 2.68
+        d50 = 0.7
+
+        # Erosion calculations   
+        g = 9.81            # m/s^2
+        ρw = 1000           # kg/m^3
+        mm_m = 0.001        # m/mm
+        kg_mg = 1000000     # mg/kg
+        L_m3 =  0.001       # m3/L
+        if v != 0.0:
+            qt = 0.1*(1/((2*g*So*d)/v**2))*((d*So/((Ss-1)*d50))\
+            *(1/mm_m))**(5/2)*Ss*ρw*((Ss-1)*g*(d50*mm_m)**3)**(1/2) # kg/m-s
+            Qt = w*qt       # kg/s
+        else:
+            Qt = 0.0
+        if Q != 0.0:
+            Cnew = (Qt/Q)*L_m3*kg_mg    # mg/L
+            Cnew = max(Cin, Cin+Cnew)
+            # Set new concentration
+            sim._model.setLinkPollutant("95-69044", "SM_LINKQUAL", 0, Cnew)
+
+    sim._model.swmm_end()
+```
