@@ -193,17 +193,17 @@ Two pollutant concentration  *setters*, `swmm_setNodePollut` and `swmm_setLinkPo
 
     - `pollutantindex` refers to the index of desired pollutant in the SWMM input file
 
-    -  `pollutantvalue` refers to the value of the pollutant concentration you want to set in SWMM
+    - `pollutantvalue` refers to the value of the pollutant concentration you want to set in SWMM
 
 - `swmm_setLinkPollut(int index, int type, int pollutant_index, double pollutant_value)`
 
     - `index` refers to the index of the link in the SWMM input file
 
-    -  btype` needs to be set to `SMLINKQUAL` which sets the link's qual and allows accounting for loss and mixing calculation
+    - `type` needs to be set to `SMLINKQUAL` which sets the link's qual and allows accounting for loss and mixing calculation
 
     - `pollutantindex` refers to the index of desired pollutant in the SWMM input file
 
-    -  `pollutantvalue` refers to the value of the pollutant concentration you want to set in SWMM
+    - `pollutantvalue` refers to the value of the pollutant concentration you want to set in SWMM
 
 When a *setter* is called, SWMM does the following:
 
