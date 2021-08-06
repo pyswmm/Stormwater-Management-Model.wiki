@@ -233,7 +233,7 @@ Then, we modified `qualrout_execute()`. In `qualrout_execute()` we check the val
 3.  at the end of the time step, sets `extPollutFlag=0` so that if user does not want to have external control during the next time step,
     SWMM can reverts back to its traditional pollutant functionality
 
-Finally, we modified `findLinkQual()`. Here is where the link concentration is set when the *setter* is used XXX. We had to use this function because `treatmnt.c` is only for updating node concentrations. In `findLinkQual()`, we added `lossExtQual`, a new double variable which is the loss value for external water quality. When `extPollutFlag` is set to 1, SWMM does the following in `findLinkQual()`:
+Finally, we modified `findLinkQual()`. Here is where the link concentration is set when the *setter* is used. We had to use this function because `treatmnt.c` is only for updating node concentrations. In `findLinkQual()`, we added `lossExtQual`, a new double variable which is the loss value for external water quality. When `extPollutFlag` is set to 1, SWMM does the following in `findLinkQual()`:
 
 1.  calculates `lossExtQual`
 
