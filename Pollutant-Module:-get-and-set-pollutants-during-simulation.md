@@ -260,7 +260,7 @@ SWMM runs `treatmnt_setInflow()` which computes and saves array of inflow concen
 
 It should be noted that we do not set `newQual` from an external function call directly, because we would have to re-implement mass
 balance. By updating `cOut`, we can build on SWMM's existing mass balance functionality. Furthermore, if we do not have the container
-variable `extQual` [Section 3.1.1] and have to set these pollutants at each step directly, we would have to interrupt the `treatmnt_treat()` function in `qualrout.c`, make an external function call to Python, read the variable, set it, and repeat this for every node/link and pollutant. By setting the pollutants in a container before the SWMM step is called, we can limit the number of external function calls we have to make, thus reducing the computational overhead.
+variable `extQual` and have to set these pollutants at each step directly, we would have to interrupt the `treatmnt_treat()` function in `qualrout.c`, make an external function call to Python, read the variable, set it, and repeat this for every node/link and pollutant. By setting the pollutants in a container before the SWMM step is called, we can limit the number of external function calls we have to make, thus reducing the computational overhead.
 
 ## 4.0 Use Case
 
