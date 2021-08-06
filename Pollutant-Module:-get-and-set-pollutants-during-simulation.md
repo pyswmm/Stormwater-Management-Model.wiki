@@ -117,19 +117,19 @@ In terms of implementation details, we introduced `extPollutFlag` in nodes and l
 
 To address the limitations of SWMM's water quality module, we modified SWMM's C source code. An overview of the changes include:
 
--   Added new pollutant-based variables to 'objects.h' to enable external pollutant handling [Section 3.1.1]
+-   Added new pollutant-based variables to `objects.h` to enable external pollutant handling [Section 3.1.1]
 
--   Allocate memory for the new pollutant-based variables in 'project.c'
+-   Allocate memory for the new pollutant-based variables in `project.c`
 
--   Added new *getters* to 'toolkitenums.h', 'toolkit.h', and 'toolkit.c' to access pollutant-based variables [Section 3.1.2]
+-   Added new *getters* to `toolkitenums.h`, `toolkit.h`, and `toolkit.c` to access pollutant-based variables [Section 3.1.2]
 
--   Added new *setters* to 'toolkit.h' and 'toolkit.c' to set pollutant concentrations [Section 3.1.3]
+-   Added new *setters* to `toolkit.h` and `toolkit.c` to set pollutant concentrations [Section 3.1.3]
 
--   Added `extPollutFlag` as a global variable in 'global.h' and initialize it by setting `extPollutFlag = 0` in 'swmm5.c' [Section 3.1.1]
+-   Added `extPollutFlag` as a global variable in `global.h` and initialize it by setting `extPollutFlag = 0` in `swmm5.c` [Section 3.1.1]
 
--   Modified the functions `qualrout_execute()`, `findLinkQual()`, `findStorageQual()` in 'qualrout.c' for external pollutant handling [Section 3.1.4]
+-   Modified the functions `qualrout_execute()`, `findLinkQual()`, `findStorageQual()` in `qualrout.c` for external pollutant handling [Section 3.1.4]
 
--   Modified the function `treatmnt_treat()` in 'treatmnt.c' to enable external pollutant handling [Section 3.1.5]
+-   Modified the function `treatmnt_treat()` in `treatmnt.c` to enable external pollutant handling [Section 3.1.5]
 
 ## 3.1.1 Variables
 
@@ -144,7 +144,7 @@ _**NOTE**_: The pollutant-based variables added in SWMM's source code to enable 
 
 ### 3.1.2 Getters
 
-Three *getters* were added to 'toolkit.h', and 'toolkit.c' in SWMM's source code. *Getters* enable users to access pollutant-based variables which are defined in 'toolkitenums.h' in SWMM's source code. They can be obtained by calling the following functions:
+Three *getters* were added to `toolkit.h`, and `toolkit.c` in SWMM's source code. *Getters* enable users to access pollutant-based variables which are defined in `toolkitenums.h` in SWMM's source code. They can be obtained by calling the following functions:
 
 -   `swmm_getNodePollut(int index, SMNodePollut type, double **pollutArray, int *length)`
 
@@ -185,25 +185,25 @@ _**NOTE**_: The pollutant-based variables that can be accessed by using the *get
 
 ### 3.1.3 Setters
 
-Two pollutant concentration  *setters*, `swmm_setNodePollut` and `swmm_setLinkPollut`, were added to 'toolkit.h' and 'toolkit.c' in SWMM's source code which enable a user to set the pollutant concentration in a node or link at any routing time step, respectively.
+Two pollutant concentration  *setters*, `swmm_setNodePollut` and `swmm_setLinkPollut`, were added to `toolkit.h` and `toolkit.c` in SWMM's source code which enable a user to set the pollutant concentration in a node or link at any routing time step, respectively.
 
-- `swmm_setNodePollut(int index, int pollutant_index, double pollutant_value)'
+- `swmm_setNodePollut(int index, int pollutant_index, double pollutant_value)`
 
-    - 'index' refers to the index of the node in the SWMM input file
+    - `index` refers to the index of the node in the SWMM input file
 
-    - 'pollutantindex' refers to the index of desired pollutant in the SWMM input file
+    - `pollutantindex` refers to the index of desired pollutant in the SWMM input file
 
-    -  pollutantvalue refers to the value of the pollutant concentration you want to set in SWMM
+    -  `pollutantvalue` refers to the value of the pollutant concentration you want to set in SWMM
 
-- `swmm_setLinkPollut(int index, int type, int pollutant_index, double pollutant_value)'
+- `swmm_setLinkPollut(int index, int type, int pollutant_index, double pollutant_value)`
 
-    - 'index' refers to the index of the link in the SWMM input file
+    - `index` refers to the index of the link in the SWMM input file
 
-    - 'type' needs to be set to 'SMLINKQUAL' which sets the link's qual and allows accounting for loss and mixing calculation
+    -  btype` needs to be set to `SMLINKQUAL` which sets the link's qual and allows accounting for loss and mixing calculation
 
-    - 'pollutantindex' refers to the index of desired pollutant in the SWMM input file
+    - `pollutantindex` refers to the index of desired pollutant in the SWMM input file
 
-    -  pollutantvalue refers to the value of the pollutant concentration you want to set in SWMM
+    -  `pollutantvalue` refers to the value of the pollutant concentration you want to set in SWMM
 
 When a *setter* is called, SWMM does the following:
 
@@ -216,7 +216,7 @@ When a *setter* is called, SWMM does the following:
     2.  link: sets `Link[index].extQual[pollutantindex] = pollutantvalue` and `Link[index].extPollutFlag[pollutantindex] = 1`, turning on the `extPollutFlag` for the specific pollutant in the specific link
 
 
-_**NOTE**_: The *setters* added to 'toolkit.h' and 'toolkit.c' in SWMM's source code. The *setters* enables a user to change the pollutant concentration in a link or node at any time step.
+_**NOTE**_: The *setters* added to `toolkit.h` and `toolkit.c` in SWMM's source code. The *setters* enables a user to change the pollutant concentration in a link or node at any time step.
 
 
 ### 3.1.4 qualrout.c
@@ -226,16 +226,14 @@ concentration using the appropriate *getter* [Section 3.1.2].
 
 Then, we modified `qualrout_execute()`. In `qualrout_execute()` we check the value of the `extPollutFlag`. When `extPollutFlag` is set to 1, SWMM does the following for nodes:
 
-1.  runs `treatmnt_setInflow` in 'treatmnt.c' to compute the inflow concentrations to a node [Section 3.1.5]
+1.  runs `treatmnt_setInflow` in `treatmnt.c` to compute the inflow concentrations to a node [Section 3.1.5]
 
-2.  runs `treatmnt_treat()` in 'treatmnt.c' to update the pollutant concentrations at a node after treatment [Section 3.1.5]
+2.  runs `treatmnt_treat()` in `treatmnt.c` to update the pollutant concentrations at a node after treatment [Section 3.1.5]
 
 3.  at the end of the time step, sets `extPollutFlag=0` so that if user does not want to have external control during the next time step,
     SWMM can reverts back to its traditional pollutant functionality
 
-Finally, we modified `findLinkQual()`. Here is where the link concentration is set when the *setter* is used XXX. We had to use this function because 'treatmnt.c'
- is only for updating node concentrations. In `findLinkQual()`, we added `lossExtQual`, a new
-double variable which is the loss value for external water quality. When `extPollutFlag` is set to 1, SWMM does the following in `findLinkQual()`:
+Finally, we modified `findLinkQual()`. Here is where the link concentration is set when the *setter* is used XXX. We had to use this function because `treatmnt.c` is only for updating node concentrations. In `findLinkQual()`, we added `lossExtQual`, a new double variable which is the loss value for external water quality. When `extPollutFlag` is set to 1, SWMM does the following in `findLinkQual()`:
 
 1.  calculates `lossExtQual`
 
@@ -247,7 +245,7 @@ double variable which is the loss value for external water quality. When `extPol
 
 ### 3.1.5 treatmnt.c
 
-First off, 'treatmnt.c' is only for nodes since SWMM only allows pollutant treatment in nodes. When `Node[index].extPollutFlag[pollutantindex] = 1`, SWMM follows the external pollutant handling functionality added to 'treatmnt.c'. First,
+First off, `treatmnt.c` is only for nodes since SWMM only allows pollutant treatment in nodes. When `Node[index].extPollutFlag[pollutantindex] = 1`, SWMM follows the external pollutant handling functionality added to `treatmnt.c`. First,
 SWMM runs `treatmnt_setInflow()` which computes and saves array of inflow concentrations to a node. Then, SWMM runs `treatmnt_treat()`, doing the following:
 
 1.  Sets `R[p] = 0.0`, meaning it will compute removal using a treatment equation provided in the input file for that pollutant in that node
@@ -262,7 +260,7 @@ SWMM runs `treatmnt_setInflow()` which computes and saves array of inflow concen
 
 It should be noted that we do not set `newQual` from an external function call directly, because we would have to re-implement mass
 balance. By updating `cOut`, we can build on SWMM's existing mass balance functionality. Furthermore, if we do not have the container
-variable `extQual` [Section 3.1.1] and have to set these pollutants at each step directly, we would have to interrupt the `treatmnt_treat()` function in 'qualrout.c', make an external function call to Python, read the variable, set it, and repeat this for every node/link and pollutant. By setting the pollutants in a container before the SWMM step is called, we can limit the number of external function calls we have to make, thus reducing the computational overhead.
+variable `extQual` [Section 3.1.1] and have to set these pollutants at each step directly, we would have to interrupt the `treatmnt_treat()` function in `qualrout.c`, make an external function call to Python, read the variable, set it, and repeat this for every node/link and pollutant. By setting the pollutants in a container before the SWMM step is called, we can limit the number of external function calls we have to make, thus reducing the computational overhead.
 
 ## 4.0 Use Case
 
