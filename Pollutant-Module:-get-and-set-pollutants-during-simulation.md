@@ -8,16 +8,13 @@ external tools like PySWMM.
 # Current Pollutant Process
 
 The current pollutant process is quite complex. When `swmmrun()` is
-called, it initializes three main processes: (1) it parses the relevant
-pollutant and treatment information from the SWMM input file
-([2.1](#input)); (2) it
-initializes all the relevant pollutant information
-([2.2](#initial)); and (3) it
-runs pollutant related functions during the simulation
-([2.3](#simulation)). Each
-of these three processes are explained below. We also direct the reader
-to a detailed flow chart
-[here](https://lucid.app/lucidchart/2c1092f9-19b6-4cec-8d7b-fbcf5e7758e0/view?page=0\textunderscore).
+called, it initializes three main processes:
+
+1. it parses the relevant pollutant and treatment information from the SWMM input file ([2.1](#input));
+
+2. it initializes all the relevant pollutant information ([2.2](#initial)); and
+
+3. it runs pollutant related functions during the simulation ([2.3](#simulation)). Each of these three processes are explained below. We also direct the reader to a detailed flow chart [here](https://lucid.app/lucidchart/2c1092f9-19b6-4cec-8d7b-fbcf5e7758e0/view?page=0\textunderscore).
 
 ## Input File
 
