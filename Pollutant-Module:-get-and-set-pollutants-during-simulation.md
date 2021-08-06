@@ -273,14 +273,67 @@ Users can either:
 
 2. add their new method to *StormReactor*'s code base. 
 
-Figure 1 shows how a Python reactor model can be implemented for a node. The code uses *getters* to obtain both water quality and quantity variables which are then used to compute the new nitrate concentration. Then the *setter* is used to set the new node concentration in SWMM. Figure 2 shows how a Python erosion model can be implemented for a link. The code uses *getters* to obtain both water quality and quantity variables which are then used to compute the new sediment concentration. Then the *setter* is used to set the new link concentration in SWMM. Details on adding a new pollutant method to
+Example code snippet shows how a Python reactor model can be implemented for a node. The code uses *getters* to obtain both water quality and quantity variables which are then used to compute the new nitrate concentration. Then the *setter* is used to set the new node concentration in SWMM. 
+
+```python
+# Import required modules
+from pyswmm import Simulation, Nodes, Links
+from scipy.integrate import ode 
+import numpy as np
+import matplotlib.pyplot as plt
+
+#----------------------------------------------------------------------#
+# CSTR Equation
+def CSTR_tank(t, C, Qin, Cin, Qout, V, k):
+    dCdt = (Qin*Cin - Qout*C)/V - k*C
+    return dCdt
+
+#----------------------------------------------------------------------#
+# Setup simulation
+with Simulation("./NO.inp") as sim:
+    # Get asset information
+    Wetland = Nodes(sim)["93-49759"]
+    
+    # Setup dt calculation        
+    start_time = sim.start_time
+    last_timestep = start_time
+
+    # Setup CSTR solver
+    solver = ode(CSTR_tank)
+    solver.set_integrator("dopri5")
+
+    # Step through the simulation    
+    for index,step in enumerate(sim):
+
+        # Calculate dt
+        current_step = sim.current_time
+        dt = (current_step - last_timestep).total_seconds()
+        last_timestep = current_step
+
+        # Get wetland parameters        
+        Wt_if = Wetland.total_inflow
+        Wt_d = Wetland.depth
+        Wt_v = Wetland.volume
+        Wt_of = Wetland.total_outflow
+        k_ni = 0.000087  # rate/5 sec
+
+        # Get parameters to calculate NO
+        Cin_NO = sim._model.getNodeCin("93-49759",0)
+        Wetland_Cin.append(Cin_NO)
+
+        #Solve Nitrate ODE
+        if index == 0:
+            solver.set_initial_value(0.0, 0.0)
+            solver.set_f_params(Wt_if,Cin_NO,Wt_of,Wt_v,k_ni)
+        else:
+            solver1.set_initial_value(solver1.y, solver1.t)
+            solver1.set_f_params(Wt_if,Cin_NO,Wt_of,Wt_v,k_ni)
+        
+        # Set new concentration
+        sim._model.setNodePollutant("93-49759", 0, solver1.y[0])
+
+    sim._model.swmm_end()
+```
+
+Example code snippet shows how a Python erosion model can be implemented for a link. The code uses *getters* to obtain both water quality and quantity variables which are then used to compute the new sediment concentration. Then the *setter* is used to set the new link concentration in SWMM. Details on adding a new pollutant method to
 *StormReactor*'s code base can be found [here](https://github.com/kLabUM/StormReactor/blob/master/README.md).
-
-![A Python code snippet that illustrates how to use the new *setter* for node water quality.](https://github.com/abhiramm7/Stormwater-Management-Model/blob/develop/docs/PollutantMods_UseCase.png)
-
-**A Python code snippet that illustrates how to use the new *setter* for node water quality.**
-
-![A Python code snippet that illustrates how to use the new *setter* for
-link water quality.](https://github.com/abhiramm7/Stormwater-Management-Model/blob/develop/docs/PollutantMods_UseCase2.png)
-
-**A Python code snippet that illustrates how to use the new *setter* for link water quality.**
