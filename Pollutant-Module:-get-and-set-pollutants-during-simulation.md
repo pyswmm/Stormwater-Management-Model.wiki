@@ -144,24 +144,21 @@ _**NOTE**_: The pollutant-based variables added in SWMM's source code to enable 
 
 ### 3.1.2 Getters
 
-Three getters were added to toolkit.h, and toolkit.c in SWMM's source code. Getters enable users to access pollutant-based variables outlined in [2](#tab:gett). These variables are defined in toolkitenums.h in SWMM's source code. They can be obtained by calling the following functions:
+Three getters were added to toolkit.h, and toolkit.c in SWMM's source code. Getters enable users to access pollutant-based variables which are defined in toolkitenums.h in SWMM's source code. They can be obtained by calling the following functions:
 
 -   `swmm_getNodePollut(int index, SMNodePollut type, double **pollutArray, int *length)`
 
     -   `index` refers to the index of the node in the SWMM input file
 
     -   `type` refers to the `SMNodePollut` property type code
-        ([2](#tab:gett){reference-type="ref" reference="tab:gett"})
 
-    -   `**pollutArray` and `*length` are not input parameters, they are
-        the function output, which is an array of the pollutant data
+    -   `**pollutArray` and `*length` are not input parameters, they are the function output, which is an array of the pollutant data
 
 -   `swmm_getNodeResult(int index, SMNodeResult type, double *result)`
 
     -   `index` refers to the index of the node in the SWMM input file
 
     -   `type` refers to the `SMNodeResult` property type code
-        ([2](#tab:gett){reference-type="ref" reference="tab:gett"})
 
     -   `*result` is not an input parameter, it is the function output
 
@@ -170,10 +167,8 @@ Three getters were added to toolkit.h, and toolkit.c in SWMM's source code. Gett
     -   `index` refers to the index of the node in the SWMM input file
 
     -   `type` refers to the `SMLinkPollut` property type code
-        ([2](#tab:gett))
 
-    -   `**pollutArray` and `*length` are not input parameters, they are
-        the function output, which is an array of the pollutant data
+    -   `**pollutArray` and `*length` are not input parameters, they are the function output, which is an array of the pollutant data
 
 The following summarizes the getter functionality, specifically result property and description
   
@@ -185,12 +180,30 @@ The following summarizes the getter functionality, specifically result property 
 - `SMTOTALLOAD`: Get the total quality mass loading in a link
 - `SMLINKREACTORC`: Get the reactor concentration in a link
 
-_**NOTE**_: The pollutant-based variables that can be accessed by using the *getters* described in [3.2.1](#getters). These pollutant-based variables were added to `toolkitenums.h` in SWMM's source code.
+_**NOTE**_: The pollutant-based variables that can be accessed by using the *getters* described above. These pollutant-based variables were added to `toolkitenums.h` in SWMM's source code.
 
 
 ### 3.1.3 Setters
 
-Two pollutant concentration setters were added to toolkit.h and toolkit.c in SWMM's source code. The *setters* require several input parameters as outlined XXX. The *setters*, `swmm_setNodePollut` and `swmm_setLinkPollut`, enable a user to set the pollutant concentration in a node or link at any routing time step, respectively.
+Two pollutant concentration  *setters*, `swmm_setNodePollut` and `swmm_setLinkPollut`, were added to toolkit.h and toolkit.c in SWMM's source code which enable a user to set the pollutant concentration in a node or link at any routing time step, respectively.
+
+- `swmm_setNodePollut(int index, int pollutant_index, double pollutant_value)'
+
+    - 'index' refers to the index of the node in the SWMM input file
+
+    - 'pollutantindex' refers to the index of desired pollutant in the SWMM input file
+
+    -  pollutantvalue refers to the value of the pollutant concentration you want to set in SWMM
+
+- `swmm_setLinkPollut(int index, int type, int pollutant_index, double pollutant_value)'
+
+    - 'index' refers to the index of the link in the SWMM input file
+
+    - 'type' needs to be set to 'SMLINKQUAL' which sets the link's qual and allows accounting for loss and mixing calculation
+
+    - 'pollutantindex' refers to the index of desired pollutant in the SWMM input file
+
+    -  pollutantvalue refers to the value of the pollutant concentration you want to set in SWMM
 
 When a *setter* is called, SWMM does the following:
 
@@ -203,13 +216,7 @@ When a *setter* is called, SWMM does the following:
     2.  link: sets `Link[index].extQual[pollutantindex] = pollutantvalue` and `Link[index].extPollutFlag[pollutantindex] = 1`, turning on the `extPollutFlag` for the specific pollutant in the specific link
 
 
-- `swmm_setNodePollut`: Set the pollutant concentration in a node; index = Index of desired ID; pollutantindex = Index of desired; pollutant pollutantvalue = Value of the pollutant
-- `swmm_setLinkPollut`: Set the pollutant concentration in a link; index = Index of the desired Link; ID type = SMLINKQUAL - Sets link's qual and allows accounting for loss and mixing calculation; pollutantindex = index of pollutant to set; pollutantvalue = concentration to set
-
-
-_**NOTE**_: The *setters* added to toolkit.h and toolkit.c in SWMM's source
-  code. The *setters* enables a user to change the pollutant
-  concentration in a link or node at any time step.
+_**NOTE**_: The *setters* added to toolkit.h and toolkit.c in SWMM's source code. The *setters* enables a user to change the pollutant concentration in a link or node at any time step.
 
 
 ### 3.1.4 qualrout.c
