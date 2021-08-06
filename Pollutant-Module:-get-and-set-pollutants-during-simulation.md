@@ -5,7 +5,7 @@ concentrations during any routing time step of a simulation through external too
 
 # 2.0 Current Pollutant Process
 
-The current pollutant process is quite complex. When `swmmrun()` is called, it initializes three main processes:
+The current pollutant process is quite complex. When `swmm_run()` is called, it initializes three main processes:
 
 1. it parses the relevant pollutant and treatment information from the SWMM input file [Section 2.1];
 
