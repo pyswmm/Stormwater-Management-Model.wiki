@@ -270,7 +270,10 @@ Users can access and modify pollutant concentrations in any node or link during 
 Users can either:
 
 1. build their model directly in a Python script using the appropriate *getters* and *setters*; or
-2. add their new method to *StormReactor*'s code base. [1](#fig:code) shows how a Python reactor model can be implemented for a node. The code uses *getters* to obtain both water quality and quantity variables which are then used to compute the new nitrate concentration. Then the *setter* is used to set the new node concentration in SWMM. [2](#fig:code2) shows how a Python erosion model can be implemented for a link. The code uses *getters* to obtain both water quality and quantity variables which are then used to compute the new sediment concentration. Then the *setter* is used to set the new link concentration in SWMM. Details on adding a new pollutant method to
+2. add their new method to *StormReactor*'s code base. 
+
+
+Figure 1 shows how a Python reactor model can be implemented for a node. The code uses *getters* to obtain both water quality and quantity variables which are then used to compute the new nitrate concentration. Then the *setter* is used to set the new node concentration in SWMM. Figure 2 shows how a Python erosion model can be implemented for a link. The code uses *getters* to obtain both water quality and quantity variables which are then used to compute the new sediment concentration. Then the *setter* is used to set the new link concentration in SWMM. Details on adding a new pollutant method to
 *StormReactor*'s code base can be found [here](https://github.com/kLabUM/StormReactor/blob/master/README.md).
 
 ![A Python code snippet that illustrates how to use the new *setter* for node water quality.](https://github.com/abhiramm7/Stormwater-Management-Model/blob/develop/docs/PollutantMods_UseCase.png)
