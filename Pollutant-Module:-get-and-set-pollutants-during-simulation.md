@@ -67,7 +67,7 @@ The following functions are called during a simulation to handlε pollutants and
 
     1.  `findLinkQual()` which finds new quality in a link at the end of the current time step. Link quality is that of the upstream node when the link is not a conduit or is a dummy link. Otherwise, it calls several mass balance functions to calculate the link concentration which is set to `Link[i]/newQual[p] = c2`
 
-    2.  `findNodeQual()` which finds new quality in a node with no storage volume. If there is no flow inot the node, then concentration is equal to mass inflow divided by node flow. Otherwise, the concentration is zero.
+    2.  `findNodeQual()` which finds new quality in a node with no storage volume. If there is no flow into the node, then concentration is equal to mass inflow divided by node flow. Otherwise, the concentration is zero.
 
     3.  `findStorageQual()` calls several mass balance functions to calculate the concentration in a storage node which is set to `Node[j]/newQual[p] = c2`
 
@@ -270,8 +270,8 @@ Users can access and modify pollutant concentrations in any node or link during 
 Users can either:
 
 1. build their model directly in a Python script using the appropriate *getters* and *setters*; or
-2. add their new method to *StormReactor*'s code base. 
 
+2. add their new method to *StormReactor*'s code base. 
 
 Figure 1 shows how a Python reactor model can be implemented for a node. The code uses *getters* to obtain both water quality and quantity variables which are then used to compute the new nitrate concentration. Then the *setter* is used to set the new node concentration in SWMM. Figure 2 shows how a Python erosion model can be implemented for a link. The code uses *getters* to obtain both water quality and quantity variables which are then used to compute the new sediment concentration. Then the *setter* is used to set the new link concentration in SWMM. Details on adding a new pollutant method to
 *StormReactor*'s code base can be found [here](https://github.com/kLabUM/StormReactor/blob/master/README.md).
