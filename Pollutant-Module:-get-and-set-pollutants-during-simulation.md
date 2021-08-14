@@ -138,7 +138,9 @@ The following summarizes the variables and their type and description added in t
 * `extPollutFlag`(int): External Pollutant Flag: Flag that controls when the value in extQual is set in a node/link. If it is 0, pollutant is computed by native SWMM. When it is 1, pollutant in the node/link is set to the value in extQual.
 * `hrt`(double): Hydraulic Retention Time: HRT (i.e., water age) in a node is computed by SWMM. This exposes the computed HRT to users.
 * `inQual` (double): Inflow Quality State: Container for storing inflow quality state used in pollutant mass balance calculations.
-* `reactorQual`(int): Concentration in the Mixed Reactor: Container for storing reactor concentration used in pollutant mass balance calculations.
+* `reactorQual`(double): Concentration in the Mixed Reactor: Container for storing reactor concentration used in pollutant mass balance calculations.
+
+_**NOTE**_: `hrt`, `inQual`, and `reactorQual` variables were created to expose SWMM's internal states. The other two variables were created to switch between SWMM's pollutant routing and external pollutant handling.
 
 _**NOTE**_: The pollutant-based variables added in SWMM's source code to enable external pollutant handling. All variables are defined in `object.h` except `extPollutFlag`, which is defined in `global.h`.
 
