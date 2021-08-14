@@ -264,7 +264,12 @@ It should be noted that we do not set `newQual` from an external function call d
 balance. By updating `cOut`, we can build on SWMM's existing mass balance functionality. Furthermore, if we do not have the container
 variable `extQual` and have to set these pollutants at each step directly, we would have to interrupt the `treatmnt_treat()` function in `qualrout.c`, make an external function call to Python, read the variable, set it, and repeat this for every node/link and pollutant. By setting the pollutants in a container before the SWMM step is called, we can limit the number of external function calls we have to make, thus reducing the computational overhead.
 
-## 4.0 Use Case
+## 4.0 Mass Balance
+
+Pollutants injected using this API are accounted for in SWMM's mass-balance. When a pollutant is injected or removed in a node or link, it is accounted for in SWMM's mass balance using the same sub-routines used by SWMM for accounting pollutant interactions. 
+
+
+## 5.0 Use Case
 
 Users can access and modify pollutant concentrations in any node or link during any routing time step. Users can use new *getters*
 [Section 3.1.2] to access pollutant-based variables to model pollutant transformations and then set the new new pollutant concentration using new *setters* externally (e.g., Python) [Section 3.1.3].
