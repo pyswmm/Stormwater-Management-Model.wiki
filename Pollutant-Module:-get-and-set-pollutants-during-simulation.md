@@ -268,9 +268,9 @@ variable `extQual` and have to set these pollutants at each step directly, we wo
 
 Pollutants injected using this API are accounted for in SWMM's mass-balance. When a pollutant is injected or removed in a node or link, it is accounted for in SWMM's mass balance using the same sub-routines used by SWMM for accounting pollutant interactions. 
 
-Mass Balance in links for external pollutants is handled in this [line](https://github.com/abhiramm7/Stormwater-Management-Model/blob/683f836a5e55f3a8d6bc2bfa3d39f04883682c5d/src/solver/qualrout.c#L354)
+Mass Balance in links for external pollutants is handled in [qualrout.c and findlinkqual function](https://github.com/abhiramm7/Stormwater-Management-Model/blob/683f836a5e55f3a8d6bc2bfa3d39f04883682c5d/src/solver/qualrout.c#L354)
 
-Mass Balance in nodes for external pollutants is handled in this [line](https://github.com/abhiramm7/Stormwater-Management-Model/blob/683f836a5e55f3a8d6bc2bfa3d39f04883682c5d/src/solver/treatmnt.c#L292)
+Mass Balance in nodes for external pollutants is handled in [treatmnt.c and treatmnt_treat function](https://github.com/abhiramm7/Stormwater-Management-Model/blob/683f836a5e55f3a8d6bc2bfa3d39f04883682c5d/src/solver/treatmnt.c#L292)
 
 ## 5.0 Use Case
 
