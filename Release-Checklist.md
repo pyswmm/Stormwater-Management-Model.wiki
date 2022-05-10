@@ -20,9 +20,9 @@ Refer to the Github Actions and check on the status of the tests.
 4. Check that build logs are clean (no warning or errors)
 5. Update and pin down dependencies (TODO: add specifics)
 
-6. Confirm that `CONTRIBUTORS` file is updated with names, roles, and contributions
+6. **Confirm that the `CONTRIBUTORS` file is updated with names, roles, and contributions**
 
-7. Confirm version number:
+7. **Confirm version number**
 CMake handles the version number. It is in https://github.com/OpenWaterAnalytics/Stormwater-Management-Model/blob/develop/CMakeLists.txt. 
 
 8. Update documentation and check build documentation
