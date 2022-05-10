@@ -17,7 +17,7 @@ Please ensure that at least one of the maintainers is tagged as a reviewer on th
 Refer to the Github Actions and check on the status of the tests. 
 <img width="974" alt="Screen Shot 2022-04-20 at 11 29 21 PM" src="https://user-images.githubusercontent.com/14915561/164366299-4c5a3539-53da-4a9a-91ef-f2838798c784.png">
 
-4. Check that build logs are clean (no warning or errors)
+4. **Check that build logs are clean**
 5. Update and pin down dependencies (TODO: add specifics)
 
 6. **Confirm that the `CONTRIBUTORS` file is updated with names, roles, and contributions**
