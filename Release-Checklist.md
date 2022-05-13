@@ -24,6 +24,8 @@ Refer to the Github Actions and check on the status of the tests.
 6. **Confirm version number**
 CMake handles the version number. It is in https://github.com/OpenWaterAnalytics/Stormwater-Management-Model/blob/develop/CMakeLists.txt. 
 
-7. Update documentation and check build documentation
-8. Double check compiler warnings and errors
+7. **Confirm documentation build**
+
+8. **Double check compiler warnings and errors**
+
 9. Make sure the downstream dependencies, swmm-python, and pyswmm, are working with the draft release branch.
